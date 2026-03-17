@@ -8,6 +8,7 @@ Ce projet suit [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Added
 
+- Publication initiale `v0.1.0`.
 - Initialisation du repo `MuniRegles` (Swift 6 / macOS 14).
 - Module core de gouvernance documentaire (`validate`, `bundle`, `inspect`).
 - CLI canonique `run --request --result` basée sur OrchivisteKit.

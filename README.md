@@ -30,7 +30,7 @@ Actions supportées en V1:
 
 ## Version
 
-Version initiale cible: `0.1.0`.
+Version actuelle: `0.1.0`.
 
 ## Licence
 
