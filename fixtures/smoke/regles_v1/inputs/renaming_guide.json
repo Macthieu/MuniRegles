@@ -1,0 +1,13 @@
+{
+  "title": "Guide interne",
+  "conventions": [
+    "Utiliser les dates ISO (YYYY-MM-DD)",
+    "Utiliser des identifiants stables pour les sujets"
+  ],
+  "examples": [
+    {
+      "input": "resolution-17.pdf",
+      "output": "ADM-02-2026-03-17-resolution-17-001.pdf"
+    }
+  ]
+}

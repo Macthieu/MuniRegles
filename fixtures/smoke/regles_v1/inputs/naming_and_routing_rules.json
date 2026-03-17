@@ -1,0 +1,27 @@
+{
+  "version": "2026.1",
+  "naming_rules": [
+    {
+      "id": "std",
+      "label": "Standard",
+      "template": "{class_code}-{date}-{subject}-{seq}"
+    },
+    {
+      "id": "short",
+      "label": "Court",
+      "template": "{class_code}-{date}-{subject}"
+    }
+  ],
+  "routing_rules": [
+    {
+      "id": "route-fin",
+      "class_code": "FIN-01",
+      "destination_template": "Archives/{year}/FIN/{class_code}"
+    },
+    {
+      "id": "route-adm",
+      "class_code": "ADM-02",
+      "destination_template": "Archives/{year}/ADM/{class_code}"
+    }
+  ]
+}

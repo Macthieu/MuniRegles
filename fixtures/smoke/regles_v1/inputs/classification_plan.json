@@ -1,0 +1,16 @@
+{
+  "taxonomy_id": "TAX-100",
+  "version": "2026.1",
+  "entries": [
+    {
+      "code": "FIN-01",
+      "label": "Comptes",
+      "path": "Municipal/Finances/Comptes"
+    },
+    {
+      "code": "ADM-02",
+      "label": "Résolutions",
+      "path": "Municipal/Administration/Resolutions"
+    }
+  ]
+}

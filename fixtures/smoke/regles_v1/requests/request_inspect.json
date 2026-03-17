@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "request_id": "req-smoke-inspect",
+  "tool": "MuniRegles",
+  "action": "inspect",
+  "input_artifacts": [],
+  "parameters": {
+    "bundle_path": "{{RUNTIME}}/outputs/muniregles_bundle.json",
+    "report_path": "{{RUNTIME}}/outputs/inspect_report.json"
+  }
+}

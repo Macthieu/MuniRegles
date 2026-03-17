@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "request_id": "req-smoke-validate",
+  "tool": "MuniRegles",
+  "action": "validate",
+  "input_artifacts": [],
+  "parameters": {
+    "classification_path": "{{RUNTIME}}/inputs/classification_plan.json",
+    "rules_path": "{{RUNTIME}}/inputs/naming_and_routing_rules.json",
+    "guide_path": "{{RUNTIME}}/inputs/renaming_guide.json",
+    "report_path": "{{RUNTIME}}/outputs/validation_report.json"
+  }
+}
