@@ -1,5 +1,35 @@
 import Foundation
 
+public struct NamingRuleContract: Codable, Equatable, Sendable {
+    public let moduleVersion: String
+    public let bundleVersion: String
+    public let ruleID: String
+    public let template: String
+    public let requiredMetadataFields: [String]
+
+    public init(
+        moduleVersion: String,
+        bundleVersion: String,
+        ruleID: String,
+        template: String,
+        requiredMetadataFields: [String]
+    ) {
+        self.moduleVersion = moduleVersion
+        self.bundleVersion = bundleVersion
+        self.ruleID = ruleID
+        self.template = template
+        self.requiredMetadataFields = requiredMetadataFields
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case moduleVersion = "module_version"
+        case bundleVersion = "bundle_version"
+        case ruleID = "rule_id"
+        case template
+        case requiredMetadataFields = "required_metadata_fields"
+    }
+}
+
 public struct ReglesBundleManifest: Codable, Equatable, Sendable {
     public let bundleVersion: String
     public let moduleVersion: String
@@ -31,17 +61,38 @@ public struct ReglesBundle: Codable, Equatable, Sendable {
     public let classificationPlan: ClassificationPlan
     public let namingAndRoutingRules: NamingAndRoutingRules
     public let renamingGuide: RenamingGuide
+    public let namingRuleContracts: [NamingRuleContract]
 
     public init(
         manifest: ReglesBundleManifest,
         classificationPlan: ClassificationPlan,
         namingAndRoutingRules: NamingAndRoutingRules,
-        renamingGuide: RenamingGuide
+        renamingGuide: RenamingGuide,
+        namingRuleContracts: [NamingRuleContract] = []
     ) {
         self.manifest = manifest
         self.classificationPlan = classificationPlan
         self.namingAndRoutingRules = namingAndRoutingRules
         self.renamingGuide = renamingGuide
+        self.namingRuleContracts = namingRuleContracts
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        manifest = try container.decode(ReglesBundleManifest.self, forKey: .manifest)
+        classificationPlan = try container.decode(ClassificationPlan.self, forKey: .classificationPlan)
+        namingAndRoutingRules = try container.decode(NamingAndRoutingRules.self, forKey: .namingAndRoutingRules)
+        renamingGuide = try container.decode(RenamingGuide.self, forKey: .renamingGuide)
+        namingRuleContracts = try container.decodeIfPresent([NamingRuleContract].self, forKey: .namingRuleContracts) ?? []
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(manifest, forKey: .manifest)
+        try container.encode(classificationPlan, forKey: .classificationPlan)
+        try container.encode(namingAndRoutingRules, forKey: .namingAndRoutingRules)
+        try container.encode(renamingGuide, forKey: .renamingGuide)
+        try container.encode(namingRuleContracts, forKey: .namingRuleContracts)
     }
 
     enum CodingKeys: String, CodingKey {
@@ -49,6 +100,7 @@ public struct ReglesBundle: Codable, Equatable, Sendable {
         case classificationPlan = "classification_plan"
         case namingAndRoutingRules = "naming_and_routing_rules"
         case renamingGuide = "renaming_guide"
+        case namingRuleContracts = "naming_rule_contracts"
     }
 }
 

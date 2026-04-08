@@ -42,13 +42,51 @@ public enum ReglesBundler {
             sourceChecksums: sourceChecksums
         )
 
+        let namingRuleContracts = namingAndRoutingRules.namingRules.map { rule in
+            NamingRuleContract(
+                moduleVersion: manifest.moduleVersion,
+                bundleVersion: manifest.bundleVersion,
+                ruleID: rule.id,
+                template: rule.template,
+                requiredMetadataFields: requiredMetadataFields(fromTemplate: rule.template)
+            )
+        }
+
         let bundle = ReglesBundle(
             manifest: manifest,
             classificationPlan: classificationPlan,
             namingAndRoutingRules: namingAndRoutingRules,
-            renamingGuide: renamingGuide
+            renamingGuide: renamingGuide,
+            namingRuleContracts: namingRuleContracts
         )
 
         return BundleBuildOutcome(bundle: bundle, validationReport: validationReport)
+    }
+
+    private static func requiredMetadataFields(fromTemplate template: String) -> [String] {
+        guard let regex = try? NSRegularExpression(pattern: #"\{([^{}]+)\}"#) else {
+            return []
+        }
+
+        let range = NSRange(template.startIndex..<template.endIndex, in: template)
+        let matches = regex.matches(in: template, options: [], range: range)
+
+        var fields: Set<String> = []
+        fields.reserveCapacity(matches.count)
+
+        for match in matches {
+            guard match.numberOfRanges > 1,
+                  let fieldRange = Range(match.range(at: 1), in: template) else {
+                continue
+            }
+            let field = template[fieldRange]
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+                .lowercased()
+            if !field.isEmpty {
+                fields.insert(field)
+            }
+        }
+
+        return fields.sorted()
     }
 }

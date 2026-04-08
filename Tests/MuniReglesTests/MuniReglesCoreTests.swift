@@ -92,6 +92,22 @@ struct MuniReglesCoreTests {
         #expect(bundleResult.errors.isEmpty)
         #expect(FileManager.default.fileExists(atPath: paths.bundle.path))
 
+        let bundleData = try Data(contentsOf: paths.bundle)
+        let bundle = try JSONDecoder().decode(ReglesBundle.self, from: bundleData)
+        #expect(bundle.manifest.bundleVersion == "1.0")
+        #expect(bundle.manifest.moduleVersion == "0.1.0")
+        #expect(bundle.namingRuleContracts.count == 2)
+        #expect(bundle.namingRuleContracts.contains(where: {
+            $0.ruleID == "std" &&
+                $0.template == "{class_code}-{date}-{subject}-{seq}" &&
+                $0.requiredMetadataFields == ["class_code", "date", "seq", "subject"]
+        }))
+        #expect(bundle.namingRuleContracts.contains(where: {
+            $0.ruleID == "short" &&
+                $0.template == "{class_code}-{date}-{subject}" &&
+                $0.requiredMetadataFields == ["class_code", "date", "subject"]
+        }))
+
         let inspectRequest = ToolRequest(
             requestID: "req-inspect",
             tool: "MuniRegles",
